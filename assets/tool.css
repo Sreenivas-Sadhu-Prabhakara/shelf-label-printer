@@ -78,7 +78,7 @@
 /* print: only the sheet, at exact physical size */
 @page { margin:8mm; }
 @media print {
-  body > header, body > main > .wrap > *, .hero, .btnrow, .tools, .panel-caption, .prule { display:none !important; }
+  body > header, body > main > .wrap > *:not(#sheet-section), .hero, .btnrow, .tools, .panel-caption { display:none !important; }
   body[data-print] #sheet-section, body[data-print] #sheet-section * { visibility:visible; }
   body[data-print] #sheet-wrap { display:block !important; }
   body[data-print] .panel-scroll { overflow:visible; max-height:none; background:none; border:none; padding:0; }
