@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Shelf label printer for grocers · Open MSME</title>
+  <meta name="description" content="Print tidy shelf price labels with MRP, your selling price, a per-100 g/ml unit price and a checked EAN-13 barcode — free, offline, for grocers in India and the Philippines.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Shelf label printer for grocers · Open MSME">
+  <meta property="og:description" content="Make compliant shelf price labels with MRP, selling price, per-100 g/ml unit price and a checked barcode, printable on thermal or A4 sheets.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">shelf labels</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Retail · India &amp; Philippines</div>
+        <h1>Shelf label printer for grocers</h1>
+        <p class="lede">Make tidy price labels showing the MRP, your selling price, a per-100 g/ml unit price and a checked barcode — then print a sheet on thermal or A4. Nothing leaves your browser.</p>
+        <div class="who">
+          <span class="pill">Kirana &amp; sari-sari stores</span>
+          <span class="pill">No POS needed</span>
+          <span class="pill">Offline</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="cols calc">
+        <section class="card">
+          <h2>One product</h2>
+
+          <div class="field">
+            <label id="country-label">Country</label>
+            <div class="seg" role="group" aria-labelledby="country-label">
+              <button type="button" data-country="IN" aria-pressed="true">India (₹)</button>
+              <button type="button" data-country="PH" aria-pressed="false">Philippines (₱)</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="name">Product name</label>
+            <div class="inp"><input type="text" id="name" maxlength="60" autocomplete="off" placeholder="e.g. Toor dal, premium"></div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="qty">Net quantity <span class="hint">on the pack</span></label>
+              <div class="inline">
+                <input type="text" id="qty" inputmode="decimal" autocomplete="off" placeholder="500">
+                <label class="sr" for="unit">unit</label>
+                <select id="unit">
+                  <option value="g">g</option>
+                  <option value="kg">kg</option>
+                  <option value="ml">ml</option>
+                  <option value="l">l</option>
+                  <option value="pc">pcs</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" id="mrp-field">
+              <label for="mrp">MRP <span class="hint">max retail price</span></label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="mrp" inputmode="decimal" autocomplete="off" placeholder="100"></div>
+            </div>
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="price" id="price-label">Selling price</label>
+              <div class="inp has-pre"><span class="pre cursym">₹</span><input type="text" id="price" inputmode="decimal" autocomplete="off" placeholder="90"></div>
+            </div>
+            <div class="field">
+              <label for="barcode">Barcode <span class="hint">off the pack, optional</span></label>
+              <div class="inp"><input type="text" id="barcode" inputmode="numeric" autocomplete="off" placeholder="EAN-13 / UPC"></div>
+            </div>
+          </div>
+
+          <div class="row2" id="in-only">
+            <div class="field">
+              <label for="origin">Country of origin <span class="hint">optional</span></label>
+              <div class="inp"><input type="text" id="origin" maxlength="40" autocomplete="off" placeholder="e.g. India"></div>
+            </div>
+            <div class="field">
+              <label for="veg">Veg / non-veg mark <span class="hint">optional</span></label>
+              <select id="veg">
+                <option value="none">— no mark —</option>
+                <option value="veg">Veg (green dot)</option>
+                <option value="nonveg">Non-veg (red/brown dot)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" id="combo-field">
+            <label class="check"><input type="checkbox" id="combo"> This is a combination / group pack (no per-unit price)</label>
+          </div>
+        </section>
+
+        <section class="card sticky">
+          <h2>This label</h2>
+          <div id="errors" role="alert" aria-live="assertive"></div>
+          <div class="preview-wrap">
+            <div class="sheet" id="preview-sheet" data-size="50x30" aria-label="label preview"></div>
+          </div>
+          <div id="notices" aria-live="polite"></div>
+          <div class="btnrow">
+            <button class="btn primary" id="add" type="button">Add to sheet</button>
+            <button class="btn ghost" id="clear" type="button">Clear form</button>
+          </div>
+        </section>
+      </div>
+
+      <section id="sheet-section">
+        <h2>Your label sheet <span class="count" id="sheet-count"></span></h2>
+        <div id="storage-warn"></div>
+        <div class="btnrow">
+          <div class="field flat">
+            <label class="sr" for="size">Label size</label>
+            <select id="size">
+              <option value="50x30">50 × 30 mm (thermal)</option>
+              <option value="38x25">38 × 25 mm (small thermal)</option>
+              <option value="a4-24">A4 sheet, 24 per page (63 × 34 mm)</option>
+            </select>
+          </div>
+          <button class="btn primary" id="print" type="button">Print / Save PDF</button>
+          <button class="btn ghost" id="clear-sheet" type="button">Remove all</button>
+        </div>
+        <div id="sheet-wrap" class="panel-scroll" tabindex="0" role="group" aria-label="label sheet, scrollable">
+          <div class="sheet" id="sheet" data-size="50x30"></div>
+        </div>
+        <p class="panel-caption">Measure the 50 mm bar at the top of the sheet with a ruler after printing. If it is not 50 mm, your printer scaled the page — reprint with scale set to 100% / actual size, not “fit to page”, or the barcode may not scan and the label size will be wrong.</p>
+      </section>
+
+      <section class="prose">
+        <h2>How it works</h2>
+        <p>Enter one product at a time and add it to the sheet. The <strong>unit price</strong> is worked out from your <strong>selling price</strong> and the pack’s net quantity, shown <strong>per 100 g</strong> (for things sold by weight) or <strong>per 100 ml</strong> (by volume), so a shopper can compare two packs at a glance. All money is held in exact paise / centavos — never a rough decimal — and the unit price is rounded to the nearest paisa / centavo, half up.</p>
+        <p>A <strong>barcode</strong> is optional. If you type the number printed on the pack, the tool checks its <strong>check digit</strong> and draws an EAN-13 only when the number is valid — a barcode that would scan as the wrong product is refused rather than drawn.</p>
+        <p>In <strong>India</strong> mode the label carries the MRP, your selling price, the unit price, and optional country-of-origin and veg/non-veg mark; a selling price <em>above</em> the MRP is refused. In <strong>Philippines</strong> mode there is no MRP — one clear peso price is shown, and the tool reminds you that the tag price is the most you may charge.</p>
+
+        <details class="assumptions">
+          <summary>A worked example (made-up numbers)</summary>
+          <p>These figures are invented to show the arithmetic — they are not a real product or a real price.</p>
+          <p>A 250 g pack you sell at <strong>₹75.00</strong>: unit price = ₹75.00 × 100 ÷ 250 g = <strong>₹30.00 per 100 g</strong>. A 500 ml bottle at <strong>₹120.00</strong>: ₹120.00 × 100 ÷ 500 ml = <strong>₹24.00 per 100 ml</strong>. A 1 kg pack at <strong>₹99.00</strong> is ₹99.00 × 100 ÷ 1000 g = <strong>₹9.90 per 100 g</strong>. The sheet starts empty on purpose, so you type your own numbers rather than copy these.</p>
+        </details>
+
+        <h2>The rules this tool names</h2>
+        <p>This tool names the enactments below and nothing more. It does <strong>not</strong> decide whether, or from what date, any of them requires a unit price, a country of origin or a veg/non-veg mark for your particular commodity, and it prints no rule number, character height or penalty. Confirm what applies to you with your Legal Metrology or DTI office. See the README for the sources and the dates they were checked.</p>
+        <ul>
+          <li><strong>India</strong> — The Legal Metrology Act, 2009, and the Legal Metrology (Packaged Commodities) Rules, 2011. The MRP is the maximum retail price; charging above it is an offence, which is why this tool refuses a selling price above the MRP.</li>
+          <li><strong>Philippines</strong> — Republic Act No. 7394, the Consumer Act of the Philippines (Articles 81 to 83): every retail item needs a price tag in pesos and centavos, and the shop may not charge more than the tag.</li>
+        </ul>
+
+        <div class="note">A working aid for pricing and printing, not legal advice and not a prescribed form. The printed label layout is this tool’s own — check it against the form that applies to you before relying on it. Part of <strong>Open MSME</strong>, free open-source tools for micro and small businesses in India and the Philippines.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/barcode.js"></script>
+  <script src="assets/labels.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

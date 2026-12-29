@@ -1,0 +1,87 @@
+/* shelf-label-printer — tool-specific layout on top of the shared Open MSME style.css. */
+
+.seg button[aria-pressed=true] { background:var(--tool); color:#fff; border-color:var(--tool); }
+.field.hide { display:none; }
+.field.flat { margin:0; }
+.fine { font-size:.8rem; color:var(--ink-3); margin:6px 0 12px; }
+.fine.warn { border-left:3px solid var(--warn); padding-left:9px; }
+.check { display:flex; gap:9px; align-items:flex-start; font-size:.85rem; color:var(--ink-2); }
+.check input { width:auto; margin-top:2px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+
+/* loud failures and advisories — never a quiet empty result (BRIEF trap 11) */
+.errbox { border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line)); border-left:4px solid var(--bad); background:color-mix(in srgb,var(--bad) 8%,var(--surface)); border-radius:8px; padding:12px 14px; margin:0 0 14px; }
+.errbox h3 { margin:0 0 6px; font-size:.92rem; color:var(--bad); }
+.errbox ul, .noticebox ul { margin:0; padding-left:18px; font-size:.85rem; color:var(--ink-2); }
+.errbox li, .noticebox li { margin:4px 0; }
+.noticebox { border:1px solid var(--line); border-left:4px solid var(--tool); background:var(--surface-2); border-radius:8px; padding:12px 14px; margin:0 0 14px; }
+.noticebox h3 { margin:0 0 6px; font-size:.9rem; color:var(--tool-text); }
+
+.preview-wrap { display:flex; justify-content:center; padding:16px; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); }
+.btnrow { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.count { font-family:var(--mono); font-size:.8rem; color:var(--ink-3); }
+
+/* ------------------------------------------------------------------------------------
+   THE LABEL. Every size below is MILLIMETRES of printed output, and lives ONLY here
+   (BRIEF trap 2, trap 14): 1 CSS mm = 96/25.4 px, so the on-screen preview and the paper
+   copy are the same physical size — provided the browser prints at 100%, not "fit to page".
+   Sizes are picked by [data-size] on the sheet, so nothing sets a size through innerHTML.
+   ------------------------------------------------------------------------------------ */
+.sheet { display:flex; flex-wrap:wrap; gap:2mm; align-content:flex-start; }
+.label {
+  background:#fff; color:#000; box-sizing:border-box; border:.2mm dashed #9a9a9a;
+  box-shadow:0 1px 6px rgba(0,0,0,.14); display:flex; flex-direction:column; overflow:hidden;
+  padding:2mm; gap:.6mm; font-family:var(--sans);
+}
+.sheet[data-size="50x30"] .label { width:50mm; height:30mm; }
+.sheet[data-size="38x25"] .label { width:38mm; height:25mm; font-size:.92em; }
+.sheet[data-size="a4-24"] .label { width:63mm; height:34mm; }
+
+.label .l-top { display:flex; justify-content:space-between; align-items:flex-start; gap:1mm; }
+.label .l-name { font-weight:700; line-height:1.05; font-size:2.9mm; overflow-wrap:anywhere; }
+.label .l-qty { font-size:2.3mm; color:#333; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.label .l-veg { flex:0 0 auto; width:3.2mm; height:3.2mm; border:.4mm solid #000; border-radius:.4mm; display:inline-flex; align-items:center; justify-content:center; }
+.label .l-veg i { width:1.7mm; height:1.7mm; border-radius:50%; display:block; }
+.label .l-veg.veg { border-color:#15803d; } .label .l-veg.veg i { background:#15803d; }
+.label .l-veg.nonveg { border-color:#8a2b0f; } .label .l-veg.nonveg i { background:#8a2b0f; }
+.label .l-prices { display:flex; align-items:baseline; justify-content:space-between; gap:1mm; margin-top:auto; }
+.label .l-mrp { font-size:2.3mm; color:#444; }
+.label .l-mrp s { color:#777; }
+.label .l-price { font-weight:800; font-size:5.2mm; line-height:1; font-variant-numeric:tabular-nums; }
+.label .l-price .cap { display:block; font-weight:600; font-size:1.9mm; color:#555; letter-spacing:.02em; }
+.label .l-unit { font-size:2.2mm; color:#222; font-variant-numeric:tabular-nums; }
+.label .l-origin { font-size:2mm; color:#444; overflow-wrap:anywhere; }
+.label .l-barcode { display:block; width:100%; max-width:40mm; height:9mm; margin:.4mm 0 0; }
+.sheet[data-size="38x25"] .label .l-barcode { height:7mm; }
+.label .l-bcnum { font-family:var(--mono); font-size:2mm; letter-spacing:.2mm; color:#000; text-align:center; }
+
+/* the printed calibration bar: measure it with a ruler before trusting the rest */
+.prule { flex:0 0 100%; position:relative; margin:0 0 7mm; }
+.prule i { display:block; border:.3mm solid #666; border-right:none; height:3mm; width:50mm; }
+.prule span { position:absolute; left:0; top:100%; color:var(--ink-3); white-space:nowrap; font-size:2.6mm; font-family:var(--mono); }
+
+/* the sheet lives in its own scroll box so a wide sheet never pushes the page sideways;
+   tabindex makes the scroll box keyboard-reachable (BRIEF trap 18). */
+.panel-scroll { overflow:auto; max-height:70vh; background:var(--surface-2); border:1px solid var(--line); border-radius:var(--radius); padding:14px; }
+.panel-scroll:focus-visible { outline:2px solid var(--tool); outline-offset:2px; }
+.panel-caption { font-size:.78rem; color:var(--ink-3); margin:10px 0 0; }
+.empty-sheet { color:var(--ink-3); font-size:.9rem; padding:18px; text-align:center; }
+
+/* each saved label gets a small toolbar in the sheet preview (screen only) */
+.labelcell { position:relative; }
+.labelcell .tools { display:flex; gap:6px; margin:4px 0 10px; }
+.labelcell .tools button { font:inherit; font-size:.72rem; cursor:pointer; padding:3px 8px; border-radius:7px; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-2); }
+.labelcell .tools button:hover { color:var(--ink); border-color:var(--ink-3); }
+.labelcell.broken { border:1px solid var(--bad); border-radius:8px; padding:10px; background:color-mix(in srgb,var(--bad) 8%,var(--surface)); }
+.labelcell.broken p { color:var(--bad); font-size:.82rem; margin:0 0 6px; }
+
+/* print: only the sheet, at exact physical size */
+@page { margin:8mm; }
+@media print {
+  body > header, body > main > .wrap > *, .hero, .btnrow, .tools, .panel-caption, .prule { display:none !important; }
+  body[data-print] #sheet-section, body[data-print] #sheet-section * { visibility:visible; }
+  body[data-print] #sheet-wrap { display:block !important; }
+  body[data-print] .panel-scroll { overflow:visible; max-height:none; background:none; border:none; padding:0; }
+  body[data-print] .label { box-shadow:none; break-inside:avoid; }
+  body[data-print] h2, body[data-print] .noticebox { display:none !important; }
+}
